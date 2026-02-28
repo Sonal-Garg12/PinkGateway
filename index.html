@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pink Gateway PG – Premium Women's Residence</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* Your existing full style remains exactly the same — no change here */
+    :root {
+      --rosy-smoky:     #a83276;
+      --rosy-darker:    #8f2a66;
+      --golden-touch:   #d9c080;
+      --bg-very-dark:   #0e0816;
+      --bg-dark:        #161120;
+      --card-bg:        #1f182c;
+      --text-pearl:     #faf5ff;
+      --text-light:     #e3d4ff;
+      --text-muted:     #c8b3e8;
+      --border-rosy:    #4a2f52;
+      --glow-rosy:      rgba(168, 50, 118, 0.22);
+      --form-bg-dark:   rgba(35,28,45,0.82);
+      --form-text-dark: var(--text-light);
+    }
+
+    [data-bs-theme="light"] {
+      --rosy-smoky:     #c71585;
+      --rosy-darker:    #a52a6d;
+      --golden-touch:   #d4b678;
+      --bg-very-dark:   #fff5fb;
+      --bg-dark:        #fef7fb;
+      --card-bg:        #ffffff;
+      --text-pearl:     #1f0f26;
+      --text-light:     #36153f;
+      --text-muted:     #5c3f62;
+      --border-rosy:    #f5d0ed;
+      --glow-rosy:      rgba(199, 21, 133, 0.12);
+      --form-bg-dark:   #ffffff;
+      --form-text-dark: #1f0f26;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-very-dark);
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand, .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text-pearl);
+    }
+
+    .navbar {
+      background: rgba(14,8,22,0.94) !important;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-rosy);
+      padding: 0.9rem 1rem;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+    }
+
+    [data-bs-theme="light"] .navbar {
+      background: rgba(255,245,251,0.96) !important;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-rosy);
+      box-shadow: 0 2px 15px rgba(199,21,133,0.08);
+    }
+
+    .navbar-brand {
+      font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--rosy-smoky), #f0c8e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1.2px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    [data-bs-theme="light"] .navbar-brand {
+      background: linear-gradient(90deg, #c71585, #e89bd0, #d4b678);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: brightness(1.05) contrast(1.15);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+
+    .nav-link {
+      color: var(--text-muted) !important;
+      font-weight: 500;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      padding: 0.5rem 1rem !important;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--rosy-smoky) !important;
+    }
+
+    .theme-toggle-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--golden-touch);
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--rosy-smoky);
+      transform: scale(1.2);
+    }
+
+    .hero {
+      min-height: 85vh;
+      background: 
+        linear-gradient(to bottom, rgba(14,8,22,0.65) 0%, rgba(14,8,22,0.85) 100%),
+        url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=85&auto=format&fit=crop') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    [data-bs-theme="light"] .hero {
+      background: 
+        linear-gradient(to bottom, rgba(255,245,251,0.25) 0%, rgba(255,245,251,0.45) 100%),
+        url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=85&auto=format&fit=crop') center/cover no-repeat fixed;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.8rem, 10vw, 7.5rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, var(--rosy-smoky), #f8d0e8, var(--rosy-smoky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-bs-theme="light"] .hero h1 {
+      background: linear-gradient(90deg, #c71585, #e89bd0, #d4b678);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: brightness(1.08) contrast(1.15);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .hero .lead {
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+      color: var(--text-light);
+    }
+
+    .btn-premium {
+      background: var(--rosy-smoky);
+      color: white;
+      border: none;
+      padding: clamp(0.9rem, 3vw, 1.15rem) clamp(1.8rem, 5vw, 3rem);
+      font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 30px var(--glow-rosy);
+    }
+
+    .btn-premium:hover {
+      background: var(--rosy-darker);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px var(--glow-rosy);
+    }
+
+    .section-title {
+      font-size: clamp(2.6rem, 6vw, 3.4rem);
+      font-weight: 700;
+      color: var(--rosy-smoky);
+      text-align: center;
+      margin: clamp(5rem, 12vw, 9rem) 0 clamp(3rem, 8vw, 5rem);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      width: clamp(120px, 30vw, 160px);
+      height: 5px;
+      background: var(--rosy-smoky);
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(168,50,118,0.16);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+    }
+
+    [data-bs-theme="light"] .card {
+      background: #ffffff;
+      border: 1px solid #f0c0e8;
+      box-shadow: 0 6px 25px rgba(168,50,118,0.10);
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 18px 50px var(--glow-rosy);
+    }
+
+    .card-img-top {
+      height: clamp(220px, 40vw, 320px);
+      object-fit: cover;
+      opacity: 1;
+    }
+
+    .feature-icon {
+      font-size: clamp(3rem, 8vw, 4rem);
+      color: var(--rosy-smoky);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-form {
+      background: var(--form-bg-dark);
+      border: 1px solid rgba(168,50,118,0.2);
+      border-radius: 24px;
+      padding: clamp(2rem, 5vw, 4rem);
+      box-shadow: 0 12px 50px rgba(0,0,0,0.6), inset 0 0 40px rgba(168,50,118,0.08);
+    }
+
+    [data-bs-theme="light"] .contact-form {
+      background: #ffffff;
+      border: 1px solid #f0c0e8;
+      box-shadow: 0 12px 50px rgba(168,50,118,0.15);
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: var(--text-pearl);
+      font-size: 1.05rem;
+    }
+
+    .form-control {
+      background: var(--form-bg-dark);
+      border: 1px solid rgba(168,50,118,0.22);
+      color: var(--form-text-dark);
+      border-radius: 16px;
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    [data-bs-theme="light"] .form-control {
+      background: #ffffff;
+      border: 1px solid #e0b0d8;
+      color: #1a0d24;
+      font-weight: 500;
+    }
+
+    .form-control:focus {
+      border-color: var(--rosy-smoky);
+      box-shadow: 0 0 0 0.35rem var(--glow-rosy);
+      background: var(--form-bg-dark);
+      color: var(--form-text-dark);
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    [data-bs-theme="light"] .form-control::placeholder {
+      color: #8a6a92;
+    }
+
+    footer {
+      background: linear-gradient(to top, var(--bg-very-dark), var(--bg-dark));
+      border-top: 1px solid var(--border-rosy);
+      color: var(--text-muted);
+      padding: 6rem 0 4rem;
+    }
+
+    [data-bs-theme="light"] footer {
+      background: linear-gradient(to top, #fff9fd, #fef7fb);
+      border-top: 1px solid #f0c0e8;
+    }
+
+    .social-link {
+      color: var(--text-muted);
+      font-size: 2rem;
+      margin: 0 1.4rem;
+      transition: all 0.4s ease;
+    }
+
+    .social-link:hover {
+      color: var(--rosy-smoky);
+      transform: scale(1.2);
+    }
+
+    /* Mobile improvements */
+    @media (max-width: 768px) {
+      .hero {
+        min-height: 70vh;
+      }
+      .hero h1 {
+        font-size: 3.2rem;
+      }
+      .hero .lead {
+        font-size: 1.3rem;
+      }
+      .section-title {
+        font-size: 2.6rem;
+        margin: 6rem 0 3.5rem;
+      }
+      .card-img-top {
+        height: 220px;
+      }
+      .contact-form {
+        padding: 2.5rem;
+      }
+      .navbar-brand {
+        font-size: 1.6rem;
+      }
+      .navbar-collapse {
+        background: var(--bg-dark);
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 12px;
+      }
+      [data-bs-theme="light"] .navbar-collapse {
+        background: var(--bg-dark);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation (unchanged) -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Pink Gateway</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center gap-3 gap-lg-4">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+        <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-3">
+          <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero (unchanged) -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Pink Gateway</h1>
+    <p class="lead">Where Luxury Meets Feminine Grace • Exclusively for Women</p>
+    <a href="#contact" class="btn btn-premium mt-4 mt-md-5">Discover Your Sanctuary</a>
+  </div>
+</section>
+
+<!-- About (unchanged) -->
+<section id="about" class="container py-5">
+  <h2 class="section-title">Our Essence</h2>
+  <div class="row align-items-center g-5">
+    <div class="col-lg-6">
+      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=85" 
+           class="img-fluid rounded-4 shadow-lg" alt="Elegant Pink Gateway Interior">
+    </div>
+    <div class="col-lg-6">
+      <p class="fs-4 fw-light mb-4" style="color: var(--text-pearl);">Pink Gateway is a sanctuary of refined femininity and thoughtful luxury, created exclusively for the modern woman.</p>
+      <p class="fs-5" style="color: var(--text-light);">We bring together timeless elegance and contemporary comfort:</p>
+      <ul class="list-unstyled fs-5 mt-4">
+        <li class="mb-3"><i class="fas fa-heart me-3" style="color:var(--rosy-smoky)"></i>Artfully crafted rosy living spaces</li>
+        <li class="mb-3"><i class="fas fa-heart me-3" style="color:var(--rosy-smoky)"></i>Wholesome, lovingly prepared meals</li>
+        <li class="mb-3"><i class="fas fa-heart me-3" style="color:var(--rosy-smoky)"></i>Advanced round-the-clock security</li>
+        <li><i class="fas fa-heart me-3" style="color:var(--rosy-smoky)"></i>Empowering & serene community vibe</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Rooms (unchanged) -->
+<section id="rooms" class="container py-5">
+  <h2 class="section-title">Our Signature Suites</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd2dabb60b29?w=700&q=85" class="card-img-top" alt="Solo Sanctuary">
+        <div class="card-body text-center">
+          <h5 class="card-title">Solo Sanctuary</h5>
+          <p class="text-muted">Private luxury suite with attached bath & bespoke details</p>
+          <h5 class="mt-3" style="color: var(--text-pearl);">₹8,500 <small>/ month</small></h5>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=700&q=85" class="card-img-top" alt="Twin Elegance">
+        <div class="card-body text-center">
+          <h5 class="card-title">Twin Elegance</h5>
+          <p class="text-muted">Spacious twin-sharing with premium wardrobes & workspace</p>
+          <h5 class="mt-3" style="color: var(--text-pearl);">₹6,500 <small>/ person / month</small></h5>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1598928508446-7d1a19e5e8e2?w=700&q=85" class="card-img-top" alt="Trio Harmony">
+        <div class="card-body text-center">
+          <h5 class="card-title">Trio Harmony</h5>
+          <p class="text-muted">Comfort-first three-sharing with excellent ventilation</p>
+          <h5 class="mt-3" style="color: var(--text-pearl);">₹5,200 <small>/ person / month</small></h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Amenities (unchanged) -->
+<section id="amenities" class="container py-5">
+  <h2 class="section-title">Curated Comforts</h2>
+  <div class="row text-center g-4">
+    <div class="col-md-3">
+      <div class="p-4">
+        <i class="fas fa-wifi feature-icon"></i>
+        <h5>Blazing Connectivity</h5>
+        <p class="text-muted small">Unlimited high-speed Wi-Fi</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-4">
+        <i class="fas fa-utensils feature-icon"></i>
+        <h5>Artisan Cuisine</h5>
+        <p class="text-muted small">Fresh, nutritious meals daily</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-4">
+        <i class="fas fa-shield-halved feature-icon"></i>
+        <h5>Fortified Safety</h5>
+        <p class="text-muted small">24/7 CCTV • Biometric entry</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-4">
+        <i class="fas fa-spa feature-icon"></i>
+        <h5>Daily Serenity</h5>
+        <p class="text-muted small">Professional housekeeping & care</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section – Updated for silent submit -->
+<section id="contact" class="container py-5">
+  <h2 class="section-title">Reach Out</h2>
+  <div class="row g-5">
+    <div class="col-lg-6">
+      <form id="pgContactForm" class="contact-form">
+        <div class="mb-4">
+          <label for="name" class="form-label" style="color: var(--text-pearl);">Your Name</label>
+          <input type="text" class="form-control" id="name" required/>
+        </div>
+
+        <div class="mb-4">
+          <label for="phone" class="form-label" style="color: var(--text-pearl);">Phone Number</label>
+          <input type="tel" class="form-control" id="phone" pattern="[0-9]{10}" placeholder="10-digit number" required/>
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="form-label" style="color: var(--text-pearl);">Email Address</label>
+          <input type="email" class="form-control" id="email" required/>
+        </div>
+
+        <div class="mb-4">
+          <label for="message" class="form-label" style="color: var(--text-pearl);">Your Message</label>
+          <textarea class="form-control" id="message" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-premium w-100" id="submitBtn">Send Your Enquiry</button>
+      </form>
+    </div>
+
+    <div class="col-lg-6" style="color: var(--text-light);">
+      <h4 class="mb-4">Pink Gateway PG</h4>
+      <p class="mb-3"><i class="fas fa-map-marker-alt me-3" style="color:var(--rosy-smoky)"></i>123 Pink Lane, Gateway Enclave, New Delhi</p>
+      <p class="mb-3"><i class="fas fa-phone-volume me-3" style="color:var(--rosy-smoky)"></i>+91 98765 43210</p>
+      <p class="mb-4"><i class="fas fa-envelope me-3" style="color:var(--rosy-smoky)"></i>hello@pinkgateway.in</p>
+      <p class="mt-4">We're here for you daily — 9 AM to 9 PM</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer (unchanged) -->
+<footer class="text-center text-muted">
+  <div class="container">
+    <p class="mb-4">© 2026 Pink Gateway – Where Grace Meets Comfort</p>
+    <div>
+      <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Theme toggle (unchanged)
+const toggleBtn = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+function setTheme(theme) {
+  html.setAttribute('data-bs-theme', theme);
+  localStorage.setItem('pg-theme', theme);
+  toggleBtn.innerHTML = theme === 'dark' 
+    ? '<i class="fas fa-moon"></i>' 
+    : '<i class="fas fa-sun"></i>';
+}
+
+const savedTheme = localStorage.getItem('pg-theme') || 'dark';
+setTheme(savedTheme);
+
+toggleBtn.addEventListener('click', () => {
+  const current = html.getAttribute('data-bs-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// Smooth scroll (unchanged)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Silent Google Form Submission (this fixes the redirect issue)
+document.getElementById('pgContactForm')?.addEventListener('submit', async function(e) {
+  e.preventDefault(); // Stop the default form submission (no redirect)
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = 'Sending...';
+
+  // Create FormData from the form
+  const formData = new FormData();
+  formData.append('entry.8516312', document.getElementById('name').value);
+  formData.append('entry.1381225355', document.getElementById('phone').value);
+  formData.append('entry.1249410323', document.getElementById('email').value);
+  formData.append('entry.930930025', document.getElementById('message').value);
+
+  try {
+    // Send to Google Form silently
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdskAUIx0g4R7rPB4MNVC1wuSdaaOJ1M3wQKX2YC36oI0fSEQ/formResponse', {
+      method: 'POST',
+      mode: 'no-cors', // Required for Google Forms
+      body: formData
+    });
+
+    // Success message (user stays on page)
+    alert('Thank you! Your enquiry has been sent successfully. We will contact you soon.');
+    
+    // Optional: Reset form
+    document.getElementById('pgContactForm').reset();
+
+  } catch (error) {
+    console.error('Error submitting form:', error);
+    alert('Sorry, there was an error sending your enquiry. Please try again or call us directly.');
+  }
+
+  // Reset button state
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = 'Send Your Enquiry';
+});
+</script>
+</body>
+</html>
